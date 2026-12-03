@@ -3,7 +3,10 @@ export type ContributionDay = {
 	date: string;
 	count: number;
 	color: string; // GitHub gives you a precomputed color
+	level?: ContributionLevel;
 };
+
+export type ContributionLevel = "NONE" | "FIRST_QUARTILE" | "SECOND_QUARTILE" | "THIRD_QUARTILE" | "FOURTH_QUARTILE";
 
 export type ContributionWeek = {
 	contributionDays: ContributionDay[];

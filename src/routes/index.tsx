@@ -17,12 +17,10 @@ const productPages = {
 
 const getHomeData = createServerFn({ method: 'GET' }).handler(async () => {
 	const { getNotes, getPublicNotes } = await import('@/lib/repo/notesRepo');
-	const { getIdeaSummaries } = await import('@/lib/repo/ideasRepo');
-	const [notes, ideas] = await Promise.all([getNotes(), getIdeaSummaries()]);
+	const notes = await getNotes();
 	return {
 		notes: getPublicNotes(7),
 		notesCount: notes.filter(note => !note.metadata.hidden).length,
-		latestIdea: ideas[0],
 	};
 });
 

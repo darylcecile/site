@@ -1,7 +1,7 @@
 import type { FuseIndex, FuseOptionKey, IFuseOptions } from "fuse.js";
 
 export type SearchDoc = {
-	type: "note" | "project" | "idea";
+	type: "note" | "project";
 	slug: string;
 	title: string;
 	keywords: string[];

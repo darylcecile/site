@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { BookmarkCheckIcon, FolderCodeIcon, HomeIcon, LightbulbIcon, PenBoxIcon } from 'lucide-react';
+import { BookmarkCheckIcon, FolderCodeIcon, HomeIcon, PenBoxIcon } from 'lucide-react';
 import { Nav, NavBackButton, NavItem, NavProvider, NavSearch, NavSearchPanel, NavContainer } from '@/components/nav';
 import { Rays } from '@/components/header/rays';
 import Footer from '@/components/footer';
@@ -20,7 +20,6 @@ export default function PortfolioFrame({ children }: { children: ReactNode }) {
 						<NavItem label="Home" href="/"><HomeIcon className="size-4" /></NavItem>
 						<NavItem label="Notes" href="/notes"><PenBoxIcon className="size-4" /></NavItem>
 						<NavItem label="Projects" href="/projects"><FolderCodeIcon className="size-4" /></NavItem>
-						<NavItem label="Ideas" href="/ideas"><LightbulbIcon className="size-4" /></NavItem>
 						<NavItem label="Bookmarks" href="/bookmarks"><BookmarkCheckIcon className="size-4" /></NavItem>
 						<NavSearch />
 						<NavSearchPanel />

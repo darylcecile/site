@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-function nodeToString(node: ReactNode): string {
+export function nodeToString(node: ReactNode): string {
 	if (node === null || node === undefined || typeof node === 'boolean') return '';
 	if (typeof node === 'string' || typeof node === 'number') return String(node);
 	if (Array.isArray(node)) return node.map(nodeToString).join('');

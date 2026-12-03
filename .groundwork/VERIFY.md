@@ -29,7 +29,7 @@ Starting from a running Portless server or deployed Worker:
 2. Confirm its title, description, canonical URL, social image and icon identify that product.
 3. Follow section anchors and exercise navigation/back behavior. Unknown page paths should produce a 404 for the product rather than portfolio content.
 4. Confirm assets, demo workers and WebAssembly files load from that origin. Product engines must be lazy and browser execution must not occur during SSR.
-5. Revisit the apex and a note/project/idea route to confirm the portfolio layout and existing navigation still work.
+5. Revisit the apex and a note/project route to confirm the portfolio layout and existing navigation still work.
 
 Source recognition is an allowlist; a hostname containing a product name at an unrelated domain must not select that product.
 
@@ -98,7 +98,7 @@ Source recognition is an allowlist; a hostname containing a product name at an u
 
 ## Portfolio and image regression journeys
 
-- Exercise `/`, `/notes`, `/projects`, `/ideas`, `/bookmarks`, representative articles, unknown slugs, feeds/search assets, social redirects, and WebFinger.
+- Exercise `/`, `/notes`, `/projects`, `/bookmarks`, representative articles, unknown slugs, feeds/search assets, social redirects, and WebFinger.
 - Browser flows include search/navigation, project filters, code copying, article/gallery interactions, GitHub/link hover cards, contribution heatmap and embedded tweets.
 - Image proxy cases include a same-origin `/og?slug=throwaway-prototypes` URL encoded in `u`, relative OG URLs, local static images, and remote images. A valid proxied OG image should decode as a 600×315 WebP; unknown slugs return 404 and malformed inputs return 400.
 - Inspect direct OG PNGs and optimized images as images, not just HTTP status codes. Check both site themes at appropriate desktop/mobile sizes.

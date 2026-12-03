@@ -96,5 +96,11 @@
 		"title": "Veopia",
 		"link": "https://veopia.net",
 		"tags": ["Tech", "Design", "Connect", "Hub"]
+	},
+	{
+		"owner": "Caleb",
+		"title": "Agenti-quette",
+		"link": "https://www.agentiquette.dev",
+		"tags": ["AI", "Design"]
 	}
 ]

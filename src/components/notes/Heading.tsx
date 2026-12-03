@@ -1,6 +1,6 @@
 "use client";
 
-import { generateIdFromText } from '@/lib/generateIdFromText';
+import { generateIdFromText, nodeToString } from '@/lib/generateIdFromText';
 import { cn } from "@/lib/utils";
 import Link from '@/components/utils/Link';
 import type { ComponentType, JSX, PropsWithChildren } from "react";
@@ -16,8 +16,9 @@ type H = `h${1 | 2 | 3 | 4 | 5 | 6}`;
 export function Heading({ level = 1, ...props }: HeadingProps) {
 	const HeadingTag = `h${level}` as H;
 	const sectionId = generateIdFromText(props.children);
+	const title = nodeToString(props.children).trim();
 
-	const isActive = useScrollHintHeading(sectionId, sectionId);
+	useScrollHintHeading(sectionId, title || sectionId);
 
 	return (
 

@@ -5,7 +5,7 @@ import Link from '@/components/utils/Link';
 import { createContext, type Dispatch, type SetStateAction, use, useCallback, useRef, useState, type PropsWithChildren, useId, useEffect } from "react";
 import * as motion from "motion/react-client";
 import { useLocation, useRouter } from '@tanstack/react-router';
-import { ArrowLeftIcon, FolderGit2, FolderGit2Icon, LightbulbIcon, Loader2, PenToolIcon, SearchIcon } from "lucide-react";
+import { ArrowLeftIcon, FolderGit2, FolderGit2Icon, Loader2, PenToolIcon, SearchIcon } from "lucide-react";
 import { useResize } from "@/lib/hooks/useResize";
 import { createPortal } from 'react-dom';
 import { useMounted } from "@/lib/hooks/useMounted";
@@ -204,7 +204,7 @@ type NavItemProps = PropsWithChildren<{
 export function NavItem(props: NavItemProps) {
 	const navContext = useNav();
 	const pathName = useLocation({ select: location => location.pathname });
-	const isActive = !navContext.isSearchActive && (props.active || pathName === props.href || (props.href === '/ideas' && pathName.startsWith('/ideas/')));
+	const isActive = !navContext.isSearchActive && (props.active || pathName === props.href);
 	const ref = useRef<HTMLLIElement>(null);
 
 	const clickHandler = useCallback(() => {
@@ -482,7 +482,7 @@ export function NavSearchPanel() {
 					>
 						<AnimatePresence>
 							{results.map((result, i) => {
-								const Icon = result.type === 'idea' ? LightbulbIcon : result.type === 'project' ? FolderGit2Icon : PenToolIcon;
+								const Icon = result.type === 'project' ? FolderGit2Icon : PenToolIcon;
 								return (
 									<motion.li
 										key={`${result.type}-${result.slug}`}

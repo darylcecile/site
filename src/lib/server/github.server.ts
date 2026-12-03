@@ -1,5 +1,5 @@
 import { env } from "cloudflare:workers";
-import type { ContributionCalendar, ContributionDay } from "@/components/utils/githubContributions";
+import type { ContributionCalendar, ContributionDay, ContributionLevel } from "@/components/utils/githubContributions";
 import { cachedJson } from "./cache.server";
 import type { GitHubProfile } from "./preview-types";
 
@@ -73,7 +73,7 @@ const contributionsQuery = `
 			contributionsCollection(from: $from, to: $to) {
 				contributionCalendar {
 					totalContributions
-					weeks { contributionDays { date contributionCount color } }
+					weeks { contributionDays { date contributionCount color contributionLevel } }
 				}
 			}
 		}
@@ -82,7 +82,7 @@ const contributionsQuery = `
 
 type GraphqlCalendar = {
 	totalContributions: number;
-	weeks: { contributionDays: (Omit<ContributionDay, "count"> & { contributionCount: number })[] }[];
+	weeks: { contributionDays: (Omit<ContributionDay, "count" | "level"> & { contributionCount: number; contributionLevel: ContributionLevel })[] }[];
 };
 
 export async function loadGithubActivity(username: string): Promise<ContributionCalendar | null> {
@@ -113,7 +113,7 @@ export async function loadGithubActivity(username: string): Promise<Contribution
 			return {
 				totalContributions: calendar.totalContributions,
 				weeks: calendar.weeks.map(week => ({
-					contributionDays: week.contributionDays.map(day => ({ date: day.date, count: day.contributionCount, color: day.color })),
+					contributionDays: week.contributionDays.map(day => ({ date: day.date, count: day.contributionCount, color: day.color, level: day.contributionLevel })),
 				})),
 			};
 		});
