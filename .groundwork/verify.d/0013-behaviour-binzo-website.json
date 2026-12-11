@@ -1,0 +1,15 @@
+{
+  "behaviours": {
+    "binzo-website": {
+      "description": "Explore Binzo and inspect real release matching and installation commands",
+      "paths": [
+        "src/products/binzo/**"
+      ],
+      "entry": "https://binzo.darylcecile.net/",
+      "guide": ".groundwork/guides/binzo-website.md#binzo-website",
+      "dependsOn": [
+        "product-hosts"
+      ]
+    }
+  }
+}

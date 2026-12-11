@@ -1,0 +1,15 @@
+{
+  "behaviours": {
+    "groundwork-website": {
+      "description": "Delegate with Groundwork's guardrails and return to a verification report with inspectable proof",
+      "paths": [
+        "src/products/groundwork/**"
+      ],
+      "entry": "https://groundwork.darylcecile.net/",
+      "guide": ".groundwork/guides/groundwork-website.md#groundwork-website",
+      "dependsOn": [
+        "product-hosts"
+      ]
+    }
+  }
+}

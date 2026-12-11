@@ -1,0 +1,13 @@
+{
+  "checks": {
+    "kato-examples": {
+      "command": "bun test src/products/kato/demo.test.ts",
+      "expect": "Kato reference examples, genuine diagnostics and bounded output adapters behave correctly",
+      "paths": [
+        "src/products/kato/demo.ts",
+        "src/products/kato/demo.test.ts",
+        "src/products/kato/reference/**"
+      ]
+    }
+  }
+}

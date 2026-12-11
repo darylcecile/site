@@ -1,0 +1,15 @@
+{
+  "behaviours": {
+    "kato-product": {
+      "description": "Explore Kato and parse editable notation with the reference implementation",
+      "paths": [
+        "src/products/kato/**"
+      ],
+      "entry": "https://kato.darylcecile.net/",
+      "guide": ".groundwork/guides/kato-product.md#kato-product",
+      "dependsOn": [
+        "product-hosts"
+      ]
+    }
+  }
+}

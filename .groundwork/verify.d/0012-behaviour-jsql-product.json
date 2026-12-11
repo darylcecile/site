@@ -1,0 +1,15 @@
+{
+  "behaviours": {
+    "jsql-product": {
+      "description": "Explore jsql and query JSON through a real SQLite-backed playground",
+      "paths": [
+        "src/products/jsql/**"
+      ],
+      "entry": "https://jsql.darylcecile.net/",
+      "guide": ".groundwork/guides/jsql-product.md#jsql-product",
+      "dependsOn": [
+        "product-hosts"
+      ]
+    }
+  }
+}

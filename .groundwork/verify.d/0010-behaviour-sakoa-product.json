@@ -1,0 +1,15 @@
+{
+  "behaviours": {
+    "sakoa-product": {
+      "description": "Explore Sakoa's language choices and checked compiler examples",
+      "paths": [
+        "src/products/sakoa/**"
+      ],
+      "entry": "https://sakoa.darylcecile.net/",
+      "guide": ".groundwork/guides/sakoa-product.md#sakoa-product",
+      "dependsOn": [
+        "product-hosts"
+      ]
+    }
+  }
+}

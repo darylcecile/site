@@ -1,0 +1,13 @@
+{
+  "checks": {
+    "groundwork-example": {
+      "command": "python3 .groundwork/scripts/groundwork-example.py --check",
+      "expect": "Groundwork's downloadable example and recorded input hashes match the displayed canonical files",
+      "paths": [
+        "src/products/groundwork/examples/**",
+        "src/products/groundwork/recording/**",
+        ".groundwork/scripts/groundwork-example.py"
+      ]
+    }
+  }
+}

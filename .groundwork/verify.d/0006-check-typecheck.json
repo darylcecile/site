@@ -1,0 +1,8 @@
+{
+  "checks": {
+    "typecheck": {
+      "command": "bun run typecheck",
+      "expect": "Worker binding types and application TypeScript are valid"
+    }
+  }
+}

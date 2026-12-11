@@ -1,0 +1,18 @@
+{
+  "behaviours": {
+    "product-hosts": {
+      "description": "Production and local product hostnames select the matching page, metadata and layout",
+      "paths": [
+        "src/lib/product-sites.ts",
+        "src/lib/current-product.ts",
+        "src/products/registry.ts",
+        "src/routes/index.tsx",
+        "src/routes/__root.tsx",
+        "src/components/layout/**",
+        "cloudflare.config.ts"
+      ],
+      "entry": "Open the apex and each product hostname at /",
+      "guide": ".groundwork/guides/product-hosts.md#product-hosts"
+    }
+  }
+}

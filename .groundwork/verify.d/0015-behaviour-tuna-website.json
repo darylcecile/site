@@ -1,0 +1,15 @@
+{
+  "behaviours": {
+    "tuna-website": {
+      "description": "Understand Tuna's automatic instruction upkeep, background learning and timely agent preference lookup",
+      "paths": [
+        "src/products/tuna/**"
+      ],
+      "entry": "https://tuna.darylcecile.net/",
+      "guide": ".groundwork/guides/tuna-website.md#tuna-website",
+      "dependsOn": [
+        "product-hosts"
+      ]
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "behaviours": {
+    "jsvm-product": {
+      "description": "Explore JSVM and execute bounded guest-code examples",
+      "paths": [
+        "src/products/jsvm/**"
+      ],
+      "entry": "https://jsvm.darylcecile.net/",
+      "guide": ".groundwork/guides/jsvm-product.md#jsvm-product",
+      "dependsOn": [
+        "product-hosts"
+      ]
+    }
+  }
+}

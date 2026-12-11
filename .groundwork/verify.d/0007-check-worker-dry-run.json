@@ -1,0 +1,8 @@
+{
+  "checks": {
+    "worker-dry-run": {
+      "command": "bunx cf deploy --prebuilt --profile daryl --mode production --dry-run",
+      "expect": "cf validates the built Worker and reports its upload size without deploying"
+    }
+  }
+}

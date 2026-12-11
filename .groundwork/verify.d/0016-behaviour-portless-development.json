@@ -1,0 +1,18 @@
+{
+  "behaviours": {
+    "portless-development": {
+      "description": "Named local hosts and HMR share one development process without disrupting other routes",
+      "paths": [
+        "vite.config.ts",
+        "package.json",
+        "scripts/*portless*",
+        "scripts/*Portless*"
+      ],
+      "entry": "bun run dev",
+      "guide": ".groundwork/guides/portless-development.md#portless-development",
+      "dependsOn": [
+        "product-hosts"
+      ]
+    }
+  }
+}

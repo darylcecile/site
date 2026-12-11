@@ -1,0 +1,14 @@
+{
+  "checks": {
+    "binzo-examples": {
+      "command": "bun test src/products/binzo/demo.test.ts",
+      "expect": "Recorded releases and command plans follow Binzo's actual asset matcher",
+      "paths": [
+        "src/products/binzo/plan.ts",
+        "src/products/binzo/releases.ts",
+        "src/products/binzo/demo.test.ts",
+        "src/products/binzo/reference/**"
+      ]
+    }
+  }
+}
