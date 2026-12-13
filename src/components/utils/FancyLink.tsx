@@ -73,9 +73,10 @@ export default function FancyLink(props: Props) {
 			className={cn(
 				"text-foreground",
 				props.className,
-				// "font-normal underline underline-offset-4 not-prose whitespace-break-spaces",
-				"before:absolute before:-z-1 z-0 before:transparent before:w-full before:h-4 before:left-0 before:top-0.25 before:rounded-xs before:outline-4 before:outline-transparent",
-				"relative font-normal whitespace-nowrap not-prose",
+				// Hover/focus wash needs to cover wrapped lines, so use inset instead of a fixed one-line height.
+				"before:absolute before:-z-1 z-0 before:transparent before:inset-0 before:rounded-xs before:outline-4 before:outline-transparent",
+				// Allow wrapping so long link labels don't force page-level horizontal scroll on mobile.
+				"relative font-normal whitespace-normal break-words not-prose",
 				"focus-visible:before:bg-current/10 focus-visible:before:outline-current/10 focus-within:outline-none",
 				"underline underline-offset-4 hover:no-underline focus-visible:no-underline",
 				"hover:before:bg-current/10 hover:before:outline-current/10",
