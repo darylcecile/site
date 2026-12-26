@@ -11,12 +11,9 @@ Pear operates on two systems at this time:
 
 Pear does not have a version for Windows or for a Mac with an Intel processor.
 
-> [!NOTE]
-> The Pear repository is private. You must have access to `darylcecile/pear` on GitHub to download Pear.
-
 ## Install on macOS
 
-Homebrew builds Pear from the `main` branch. You must be able to clone the repository with Git.
+Homebrew builds Pear from the `main` branch.
 
 1. Add the Pear source to Homebrew.
 
@@ -50,7 +47,7 @@ A snapshot is a set of files that is ready to use. Each change to the `main` bra
    sudo apt install build-essential clang-20 llvm-20-dev libcurl4-openssl-dev libssl-dev
    ```
 
-2. Open the releases page of the repository. Download the Linux file and its `.sha256` file.
+2. Open the [releases page](https://github.com/darylcecile/pear/releases). Download the Linux file and its `.sha256` file.
 
 3. Make sure that the download is correct.
 
@@ -88,7 +85,7 @@ A snapshot is a set of files that is ready to use. Each change to the `main` bra
    brew install llvm@20 openssl@3
    ```
 
-2. Download the macOS file from the releases page. Then do steps 3 to 6 of the Ubuntu procedure. Use the macOS file name.
+2. Download the macOS file from the [releases page](https://github.com/darylcecile/pear/releases). Then do steps 3 to 6 of the Ubuntu procedure. Use the macOS file name.
 
 ## Add desktop programs on Ubuntu
 
@@ -102,15 +99,22 @@ On macOS, the desktop module uses AppKit. You do not have to install more packag
 
 ## Build Pear from its source
 
-You need Rust, LLVM 20, and Clang 20. Do these steps in a clone of the repository.
+You need Rust, LLVM 20, and Clang 20.
 
-1. Build the command.
+1. Get the source.
+
+   ```sh
+   git clone https://github.com/darylcecile/pear.git
+   cd pear
+   ```
+
+2. Build the command.
 
    ```sh
    cargo build --locked -p pear-cli --bin pear
    ```
 
-2. Run an example.
+3. Run an example.
 
    ```sh
    target/debug/pear run examples/fibonacci.pr
