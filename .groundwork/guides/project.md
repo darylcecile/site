@@ -12,6 +12,7 @@
 - [Binzo website](binzo-website.md#binzo-website)
 - [Groundwork website](groundwork-website.md#groundwork-website)
 - [Tuna website](tuna-website.md#tuna-website)
+- [Pear website](pear-website.md#pear-website)
 - [Portless development](portless-development.md#portless-development)
 - [Portfolio and image regression journeys](portfolio-and-image-regression-journeys.md#portfolio-and-image-regression-journeys)
 - [Deployment observations](deployment-observations.md#deployment-observations)

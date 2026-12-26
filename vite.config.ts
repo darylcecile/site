@@ -4,6 +4,7 @@ import { tanstackStart } from '@tanstack/react-start/plugin/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 import { ogFontPlugin } from './scripts/ogFontPlugin.ts';
+import { pearDocsPlugin } from './scripts/pearDocsPlugin.ts';
 import { portlessProductsPlugin } from './scripts/portlessProductsPlugin.ts';
 
 export default defineConfig(({ isPreview }) => {
@@ -26,6 +27,7 @@ export default defineConfig(({ isPreview }) => {
 		plugins: [
 			portlessProductsPlugin(),
 			ogFontPlugin(),
+			pearDocsPlugin(),
 			cloudflare({ viteEnvironment: { name: 'ssr' } }),
 			tanstackStart(),
 			react(),

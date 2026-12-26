@@ -183,3 +183,6 @@ src/generated/
 # TanStack Router generates this during development and builds.
 src/routeTree.gen.ts
 .tanstack/
+
+# Pear compiler output from scripts/checkPearExamples.ts
+.pear-cache/

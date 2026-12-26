@@ -1,0 +1,135 @@
+{
+  "scopeName": "source.pear",
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#annotations"
+    },
+    {
+      "include": "#declarations"
+    },
+    {
+      "include": "#constants"
+    },
+    {
+      "include": "#keywords"
+    },
+    {
+      "include": "#types"
+    },
+    {
+      "include": "#calls"
+    },
+    {
+      "include": "#operators"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.pear",
+          "match": "//.*$"
+        },
+        {
+          "include": "#block-comment"
+        }
+      ]
+    },
+    "block-comment": {
+      "name": "comment.block.pear",
+      "begin": "/\\*",
+      "end": "\\*/",
+      "patterns": [
+        {
+          "include": "#block-comment"
+        }
+      ]
+    },
+    "strings": {
+      "name": "string.quoted.double.pear",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape.pear",
+          "match": "\\\\."
+        }
+      ]
+    },
+    "numbers": {
+      "name": "constant.numeric.pear",
+      "match": "\\b(?:[0-9][0-9_]*(?:\\.[0-9][0-9_]*)?(?:[eE][+-]?[0-9][0-9_]*)?n?)\\b"
+    },
+    "declarations": {
+      "patterns": [
+        {
+          "name": "storage.type.function.pear",
+          "match": "\\bfn(?=\\s*\\()"
+        },
+        {
+          "match": "\\b(fn|class|type|effect|state|model|module|macro|annotation)\\s+([A-Za-z_$][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "storage.type.pear"
+            },
+            "2": {
+              "name": "entity.name.function.pear"
+            }
+          }
+        },
+        {
+          "match": "\\b(construct|destruct)\\s*(\\()",
+          "captures": {
+            "1": {
+              "name": "entity.name.function.pear"
+            },
+            "2": {
+              "name": "punctuation.section.parameters.begin.pear"
+            }
+          }
+        }
+      ]
+    },
+    "keywords": {
+      "name": "keyword.control.pear",
+      "match": "\\b(?:and|as|always|annotation|await|break|class|construct|continue|destruct|effect|else|export|fails|fn|for|if|implies|import|in|let|macro|match|model|module|mut|not|on|or|prototype|provide|ref|repeat|return|scope|self|spawn|start|state|take|try|type|uses|var|while|with)\\b"
+    },
+    "types": {
+      "name": "support.type.pear",
+      "match": "\\b[A-Z][A-Za-z0-9_]*\\b"
+    },
+    "constants": {
+      "name": "constant.language.pear",
+      "match": "\\b(?:true|false)\\b"
+    },
+    "operators": {
+      "name": "keyword.operator.pear",
+      "match": "(?:->|=>|==|!=|<=|>=|\\*\\*|&&|\\|\\||[+*/%<>=!.-])"
+    },
+    "annotations": {
+      "patterns": [
+        {
+          "name": "entity.name.function.pear",
+          "match": "@[A-Za-z_][A-Za-z0-9_.]*"
+        },
+        {
+          "name": "variable.parameter.pear",
+          "match": "\\$[A-Za-z_][A-Za-z0-9_]*"
+        }
+      ]
+    },
+    "calls": {
+      "name": "entity.name.function.pear",
+      "match": "\\b[a-z_][A-Za-z0-9_]*(?=(?:\\[[^\\]\\n]*\\])?\\()"
+    }
+  }
+}

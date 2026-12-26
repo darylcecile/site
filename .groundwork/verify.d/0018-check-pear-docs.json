@@ -1,0 +1,13 @@
+{
+  "checks": {
+    "pear-docs": {
+      "command": "bun test src/products/pear",
+      "expect": "Pear pages, links, anchors, search and Markdown output resolve, and the text follows the Simplified Technical English limits",
+      "paths": [
+        "src/products/pear/**",
+        "scripts/pearDocs.ts",
+        "scripts/pearDocsPlugin.ts"
+      ]
+    }
+  }
+}

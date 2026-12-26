@@ -13,6 +13,7 @@ const productPages = {
 	binzo: lazy(() => import('@/products/binzo/Page')),
 	groundwork: lazy(() => import('@/products/groundwork/Page')),
 	tuna: lazy(() => import('@/products/tuna/Page')),
+	pear: lazy(() => import('@/products/pear/Page')),
 };
 
 const getHomeData = createServerFn({ method: 'GET' }).handler(async () => {
@@ -33,7 +34,12 @@ export const Route = createFileRoute('/')({
 	},
 	head: () => {
 		const product = getCurrentProduct();
-		return { links: [{ rel: 'canonical', href: product ? productOrigin(product) : 'https://darylcecile.net' }] };
+		return {
+			links: [
+				{ rel: 'canonical', href: product ? productOrigin(product) : 'https://darylcecile.net' },
+				...(product === 'pear' ? [{ rel: 'alternate', type: 'text/markdown', href: '/index.md' }] : []),
+			],
+		};
 	},
 	component: HomeRoute,
 });

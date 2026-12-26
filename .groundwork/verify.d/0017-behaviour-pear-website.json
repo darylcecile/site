@@ -1,0 +1,19 @@
+{
+  "behaviours": {
+    "pear-website": {
+      "description": "Learn the full Pear language from a searchable guide, or read each page as Markdown",
+      "paths": [
+        "src/products/pear/**",
+        "scripts/pearDocs.ts",
+        "scripts/pearDocsPlugin.ts",
+        "src/routes/$.tsx",
+        "src/server.ts"
+      ],
+      "entry": "https://pear.darylcecile.net/",
+      "guide": ".groundwork/guides/pear-website.md#pear-website",
+      "dependsOn": [
+        "product-hosts"
+      ]
+    }
+  }
+}
