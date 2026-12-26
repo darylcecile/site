@@ -6,12 +6,20 @@ import { getCurrentProduct } from '@/lib/current-product';
 import { productOrigin } from '@/lib/product-sites';
 import { productIdentity, productMetadata, productNames } from '@/products/registry';
 import appCss from '@/app/globals.css?url';
+import pearCss from '@/products/pear/pear.css?url';
 
+const PearNotFound = lazy(() => import('@/products/pear/NotFound'));
 const PortfolioFrame = lazy(() => import('@/components/layout/PortfolioFrame'));
 
 export const Route = createRootRoute({
-	beforeLoad: ({ location }) => {
-		if (getCurrentProduct() && location.pathname !== '/') throw notFound();
+	beforeLoad: async ({ location }) => {
+		const product = getCurrentProduct();
+		if (!product || location.pathname === '/') return;
+		if (product === 'pear') {
+			const { docSlug } = await import('@/products/pear/nav');
+			if (docSlug(location.pathname)) return;
+		}
+		throw notFound();
 	},
 	head: () => {
 		const product = getCurrentProduct();
@@ -37,6 +45,7 @@ export const Route = createRootRoute({
 				],
 				links: [
 					{ rel: 'stylesheet', href: appCss },
+					...(product === 'pear' ? [{ rel: 'stylesheet', href: pearCss }] : []),
 					{ rel: 'author', href: 'https://darylcecile.net' },
 					{ rel: 'icon', type: 'image/svg+xml', href: `/product-icons/${product}.svg` },
 				],
@@ -81,6 +90,7 @@ export const Route = createRootRoute({
 
 function NotFoundPage() {
 	const product = getCurrentProduct();
+	if (product === 'pear') return <Suspense fallback={null}><PearNotFound /></Suspense>;
 	return (
 		<main className="mx-auto max-w-2xl px-8 pt-20 pb-12">
 			<h1 className="text-3xl">Page not found</h1>

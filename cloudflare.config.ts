@@ -19,6 +19,7 @@ export default defineConfig({
 			'binzo.darylcecile.net',
 			'groundwork.darylcecile.net',
 			'tuna.darylcecile.net',
+			'pear.darylcecile.net',
 		],
 		assets: { notFoundHandling: 'none' },
 		env: {
