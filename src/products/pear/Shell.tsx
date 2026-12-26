@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import DocLink from './DocLink';
 import Mark from './Mark';
+import { repository } from './meta';
 import { MobileNavigation } from './Navigation';
 import Search from './Search';
 import ThemeControl from './ThemeControl';
@@ -21,6 +22,7 @@ export default function Shell({ current, children }: { current?: string; childre
 				<nav aria-label="More links">
 					<DocLink href="/glossary">Glossary</DocLink>
 					<a href="/llms.txt">Pages for agents</a>
+					<a href={repository}>Pear on GitHub</a>
 					<a href="https://darylcecile.net">Made by Daryl Cecile</a>
 				</nav>
 			</footer>
