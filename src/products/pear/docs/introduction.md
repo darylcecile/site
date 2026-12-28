@@ -41,7 +41,7 @@ If Pear finds a mistake in steps 1 to 3, the program does not run. Pear shows yo
 
 - **Scripts and command-line tools.** A program starts at the first line of the file.
 - **Network services.** The standard library has HTTP requests and TCP connections.
-- **Desktop programs.** The standard library has windows, buttons, and text fields.
+- **User interfaces.** Build a [window with views](/ui), or use [system controls](/desktop-programs).
 - **WebAssembly modules.** Pear can make a `.wasm` file from the same source.
 
 > [!NOTE]

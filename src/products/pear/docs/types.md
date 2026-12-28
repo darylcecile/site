@@ -44,6 +44,8 @@ print(large)
 
 You can put underscores between digits to make a number easy to read. The suffix `n`, as in `42n`, also makes a `Nat`.
 
+Use `0x` for hexadecimal numbers. For example, `0xFF` is 255. See [Unicode code points](/text#unicode-code-points).
+
 Use `Int` when the result of a subtraction can be less than 0. A `Nat` that goes below 0 stops the program.
 
 ```pear title="difference.pr"

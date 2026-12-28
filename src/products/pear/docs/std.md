@@ -24,20 +24,26 @@ The functions in [Values](/std/values) and [Dates](/std/datetime) are always ava
 | --- | --- | --- |
 | [Values](/std/values) | Convert and examine numbers, text, and `Bool` values | `DataError`, `MathError` |
 | [Dates](/std/datetime) | Calculate with dates and times | `TimeError` |
+| [`std.builder`](/std/builder) | Collect text and bytes in one buffer | `DataError` |
 | [`std.cli`](/std/cli) | Read arguments and input | `CliError` |
-| [`std.concurrency`](/std/concurrency) | Use threads and locks | `ConcurrencyError` |
+| [`std.concurrency`](/std/concurrency) | Use threads, locks, and worker pools | `ConcurrencyError` |
 | [`std.crypto`](/std/crypto) | Make hashes and random bytes | `CryptoError` |
 | [`std.data`](/std/data) | Use lists, maps, and sets | `DataError`, `EndOfIteration` |
-| [`std.desktop`](/std/desktop) | Make windows | `DesktopError` |
+| [`std.desktop`](/std/desktop) | Use system controls | `DesktopError` |
+| [`std.env`](/std/env) | Read environment variables | `EnvError` |
 | [`std.files`](/std/files) | Read and write files | `FileError` |
+| [`std.json`](/std/json) | Read, change, and write JSON | `JsonError` |
 | [`std.maths`](/std/maths) | Do calculations | `MathError` |
 | [`std.native`](/std/native) | Call a C adapter | `NativeError` |
 | [`std.net`](/std/net) | Use HTTP and TCP | `NetError` |
 | [`std.process`](/std/process) | Start a different program | `ProcessError` |
 | [`std.regex`](/std/regex) | Find patterns in text | `RegexError` |
+| [`std.secret`](/std/secret) | Keep private text out of logs | None |
+| [`std.stream`](/std/stream) | Read and write files in parts, or buffer output | `FileError`, `CliError` |
 | [`std.temporal`](/std/temporal) | Read the clock and wait | `TimeError` |
 | [`std.terminal`](/std/terminal) | Control the terminal | `TerminalError` |
 | [`std.testing`](/std/testing) | Write tests | `AssertionError` |
+| [`std.ui`](/std/ui) | Build a window with views and widgets | `UiError` |
 
 ## How to read a signature
 

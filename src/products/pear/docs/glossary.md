@@ -8,6 +8,7 @@ Each word has one meaning in this guide.
 
 | Word | Meaning |
 | --- | --- |
+| [Action](/ui/state) | Code that runs for a user interface event |
 | Annotation | A mark on a declaration. It starts with `@`. |
 | Argument | A value that you give to a function |
 | Borrow | To use a value that has a different owner |
@@ -22,6 +23,7 @@ Each word has one meaning in this guide.
 | Expression | A part of the source that gives a value |
 | Fault | A problem that stops the program immediately |
 | Field | A value in an object |
+| [Frame](/ui/rendering) | A description of a window at one time |
 | Function | A named group of statements |
 | Generic | Able to operate on many types |
 | Guard | A condition that must be true before an event occurs |
@@ -51,3 +53,5 @@ Each word has one meaning in this guide.
 | Transition | The move from one step to the next step |
 | Tuple | A fixed group of values that can have different types |
 | Type | The group of values that a name can have |
+| [View](/ui) | Code that describes part of a window for the current data |
+| [Widget](/std/ui#widgets) | An item in a view, such as a button or a column |

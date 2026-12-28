@@ -86,6 +86,9 @@ You can use these words as names, but we do not recommend it.
 | [`with`](/prototypes) | Makes a copy with some different fields |
 | [`macro`](/annotations#make-a-macro) | Declares a macro |
 | [`annotation`](/annotations#add-data-to-fields) | Declares a mark with data |
+| [`view`](/ui) | Declares a view or supplies a block of widgets |
+| [`cached`](/ui/performance#reuse-a-view) | Lets Pear reuse a view if the inputs are equal |
+| [`at`, `by`](/ui/lists) | Give the position and the key of a row in a view loop |
 
 ## Symbols
 

@@ -4,7 +4,9 @@ description: Make a window with buttons and text fields.
 keywords: [GUI, window, button, UI, GTK, AppKit, form, control, event, widget]
 ---
 
-Pear can make windows on macOS and Linux. The windows use the controls of the system. On Linux, [install GTK 3](/install#add-desktop-programs-on-ubuntu) first.
+Use [std.ui](/ui) to describe a window with views. Pear then updates the widgets for you.
+
+This page uses `std.desktop` instead. It gives you system controls and an event loop. On Linux, [install GTK 3](/install#add-desktop-programs-on-ubuntu) first.
 
 ## A window with a button
 

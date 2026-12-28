@@ -60,7 +60,7 @@ for n in data.range(1, 4) {
 3
 ```
 
-The numbers have the type `Int`.
+The numbers have the type `Int`. In this loop, Pear counts directly. It does not make a list for the range.
 
 ## While a condition is true
 

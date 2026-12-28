@@ -8,7 +8,7 @@ keywords: [window, button, slider, dropdown, checkbox, text field, grid, GUI, De
 import std.desktop as desk
 ```
 
-The guide [Desktop programs](/desktop-programs) shows a full program.
+The guide [Desktop programs](/desktop-programs) shows a full program with system controls. For views and automatic updates, use [std.ui](/std/ui).
 
 ## Windows
 

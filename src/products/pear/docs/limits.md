@@ -10,7 +10,6 @@ Pear 0.1.0 is a new language. Its syntax and its library can change. This page l
 
 | Not available | Use this |
 | --- | --- |
-| A list that becomes longer | A [map with number keys](/collections#the-length-of-a-list-does-not-change) |
 | `null` | A [result](/errors) with `Ok` and `Err` |
 | Classes that inherit | An object in an object, or a [prototype](/prototypes) |
 | Exceptions that you do not declare | [`fails`](/errors#declare-an-error) |
@@ -33,7 +32,7 @@ If you call a function that can fail and do not use its result, Pear gives no di
 
 - HTTP requests cannot have headers. There is no HTTP server module.
 - Dates are in UTC only.
-- There is no JSON module.
+- [std.json](/std/json) accepts up to 128 levels in a document.
 - There is no encryption. TCP connections do not use TLS.
 - [WebAssembly](/webassembly) programs cannot use files, the network, or tasks.
 
@@ -56,4 +55,5 @@ If you call a function that can fail and do not use its result, Pear gives no di
 | Annotations in one module | 4096 |
 | Arguments of all annotations in a module | 1 MiB |
 | New source from macros in a module | 1 MiB |
-| Width or height of a window | 32767 |
+| Width or height of a [std.desktop](/std/desktop) window | 32767 |
+| Widgets in a [std.ui frame](/std/ui#limits) | 65,536 |

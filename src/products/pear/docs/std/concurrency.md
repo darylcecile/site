@@ -1,7 +1,7 @@
 ---
 title: std.concurrency
-description: Run a function in a thread, and use a lock.
-keywords: [thread, lock, mutex, join, parallel, deadlock, ConcurrencyError]
+description: Run a function in a thread, process a group of items, and use a lock.
+keywords: [thread, lock, mutex, join, parallel, deadlock, pool, batch, batch_bytes, ConcurrencyError]
 ---
 
 ```pear signature
@@ -35,6 +35,34 @@ scope {
 - Call `thread` in a `scope`.
 - The function must have no parameters. It must not fail, and it must not use an effect.
 - You can join a task one time only.
+
+## Worker pools
+
+Use a pool to process groups of byte sequences. Each worker gets the bytes of one item and its position, from 0.
+
+```pear title="sizes.pr"
+import std.concurrency as work
+
+fn size(item: Bytes, index: Nat) -> Nat { len(item) }
+
+var pool = try work.pool(2)
+let names = ["Anjou".bytes(), "Bosc".bytes()]
+print(try work.batch(mut pool, names, size))
+```
+
+```output
+[5, 4]
+```
+
+`batch` waits for all the workers. The results stay in input order. You can use the pool again.
+
+| Function | Rule |
+| --- | --- |
+| `pool(workers)` | Use 1 to 64 workers on a native target. |
+| `batch` | The function returns one `Nat` for each input. |
+| `batch_bytes` | The function returns its own `Bytes`, not the borrowed input. |
+
+The function cannot fail, use effects, read global variables, or capture data. Do not start tasks or make a pool in the function.
 
 ## Locks
 

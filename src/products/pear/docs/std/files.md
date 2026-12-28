@@ -10,6 +10,8 @@ import std.files.{Files, FileError}
 
 File operations are an [effect](/effects). A function that uses files must write `uses Files`.
 
+For a large file, use [std.stream](/std/stream) to read one line or one group of bytes at a time.
+
 ## Functions
 
 ```pear signature

@@ -4,7 +4,7 @@ description: Read arguments and input, write output, and set an exit code.
 keywords: [CLI, args, arguments, stdin, stdout, stderr, pipe, exit code, script, shell, subprocess, executable]
 ---
 
-Pear is a good language for small tools. This page shows the parts of a tool. The full lists of functions are in [std.cli](/std/cli), [std.terminal](/std/terminal), and [std.process](/std/process).
+Use [std.cli](/std/cli) for input and output, [std.terminal](/std/terminal) for keys, and [std.process](/std/process) to start a program. Read settings with [std.env](/std/env).
 
 ## Read the arguments
 

@@ -85,7 +85,8 @@ If `review` is true, a person or an agent must examine the correction. Some corr
 
 | Mistake | Correct Pear |
 | --- | --- |
-| A list with `push` or `append` | [The length of a list does not change](/collections#the-length-of-a-list-does-not-change) |
+| `items.push(value)` | [`data.append(mut items, value)`](/collections#add-and-remove-items) |
+| A change to data while a view builds | [Change the data in an action](/ui/state) |
 | `if` as the last line of a function, without `return` | [Select a value with `if`](/conditions#select-a-value-with-if) |
 | `fn` in a function | [Functions without a name](/functions#functions-without-a-name) |
 | `for key in map` | [Maps](/collections#maps) |

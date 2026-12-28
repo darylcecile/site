@@ -26,7 +26,7 @@ If the extension does not find Pear, write the full path of `pear-lsp` in the se
 | --- | --- |
 | Diagnostics | Shows mistakes below the text |
 | Corrections | Offers the change that the compiler recommends |
-| Completion | Shows the names that you can write |
+| Completion | Shows available names, including widgets in a [view](/ui) |
 | Hover | Shows the type of a name |
 | Parameter help | Shows the parameters while you write a call |
 | Go to definition | Opens the location where a name is declared |

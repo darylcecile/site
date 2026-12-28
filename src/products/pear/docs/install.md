@@ -87,9 +87,19 @@ A snapshot is a set of files that is ready to use. Each change to the `main` bra
 
 2. Download the macOS file from the [releases page](https://github.com/darylcecile/pear/releases). Then do steps 3 to 6 of the Ubuntu procedure. Use the macOS file name.
 
+## Use a window
+
+The snapshot and the Homebrew build include the [UI host](/ui/rendering). To show [your first window](/ui), you need a display and a graphics driver. You do not need GTK for `std.ui`.
+
+To update an existing Homebrew installation, run this command:
+
+```sh
+brew upgrade --fetch-HEAD darylcecile/pear/pear
+```
+
 ## Add desktop programs on Ubuntu
 
-The [desktop module](/std/desktop) uses GTK 3. Install these packages before you build a desktop program.
+Only the [desktop module](/std/desktop) uses GTK 3. Install these packages before you build a program with `std.desktop`.
 
 ```sh
 sudo apt install pkg-config libgtk-3-dev
@@ -114,7 +124,13 @@ You need Rust, LLVM 20, and Clang 20.
    cargo build --locked -p pear-cli --bin pear
    ```
 
-3. Run an example.
+3. For `std.ui`, build the UI host.
+
+   ```sh
+   cargo build --release -p pear-ui-host --locked
+   ```
+
+4. Run an example.
 
    ```sh
    target/debug/pear run examples/fibonacci.pr
