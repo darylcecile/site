@@ -137,7 +137,10 @@ Thus you can test how your program handles an error that is difficult to cause.
 | A map with text keys | `{ "Anjou": 30 }` |
 | A map with other keys | `{ "$map": [[1, "one"]] }` |
 | Bytes | `{ "$bytes": [112, 101] }` |
+| A [JSON value](/std/json) | The same JSON value |
 | An object | `{ "type": "shop.Label", "fields": { "grams": 250 } }` |
 | A state | An object with the fields `__stage` and `__payload` |
 
-Pear examines each value. A value with an incorrect type stops the program. A recording cannot contain a function, a task, or a network connection.
+Pear examines each value. A value with an incorrect type stops the program. A recording cannot contain a function, a task, a network connection, or a [Secret](/std/secret).
+
+`secret.use()` gives ordinary text. A recording can contain this text.

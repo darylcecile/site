@@ -43,6 +43,11 @@ fn replace(search: String, replacement: String) -> String
 fn to_ascii_lowercase() -> String
 fn to_ascii_uppercase() -> String
 fn bytes() -> Bytes
+fn codepoint_at(index: Nat) -> Nat fails DataError
+fn codepoints() -> List[Nat]
+fn String.from_codepoint(codepoint: Nat) -> String fails DataError
+fn String.from_codepoints(codepoints: List[Nat]) -> String fails DataError
+fn Bytes.from_list(values: List[Nat]) -> Bytes fails DataError
 fn split(separator: String) -> List[String] fails DataError
 fn repeated(count: Nat) -> String fails DataError
 fn to_int() -> Int fails DataError
@@ -73,6 +78,19 @@ ababab
 - `to_ascii_lowercase` and `to_ascii_uppercase` change only the letters A to Z.
 - `to_int` and `to_nat` accept only digits, and a minus sign for `to_int`. They do not accept spaces.
 - `to_bool` accepts only `true` and `false`.
+
+Use [code points](/text#unicode-code-points) for Unicode characters. Use `Bytes.from_list` for numbers from 0 to 255.
+
+```pear title="binary.pr"
+import std.data as data
+
+let bytes = try Bytes.from_list([66, 111, 115, 99])
+print(try data.text(bytes))
+```
+
+```output
+Bosc
+```
 
 ## Numbers
 

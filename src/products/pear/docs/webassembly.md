@@ -38,14 +38,14 @@ Set `PEAR_WASI_SYSROOT` and `PEAR_WASM_LD` if Pear does not find the tools. Refe
 | The clock | Yes |
 | Classes, errors, effects, and models | Yes |
 | `Replay` with a saved recording | Yes, if you give access to the directory |
-| Files | No |
+| Files and file streams | No |
 | The network | No |
 | Tasks and locks | No |
 | Child processes and native adapters | No |
 | Terminal keys and windows | No |
 | Cryptography | No |
 
-An operation that is not available gives an error. It does not give a false result.
+An operation that is not available gives an error. If you import [std.ui](/std/ui), the compiler stops with `std.ui requires a native target`.
 
 ## Give access to a directory
 

@@ -17,7 +17,7 @@ pear
 A pear a day
 ```
 
-Use `+` to join text. The two sides must be text. Convert a number with `to_string()`.
+Use `+` to join text. Convert a number with `to_string()`. For a [Secret](/std/secret), `+` adds only the label.
 
 ```pear title="join.pr"
 let count = 3
@@ -27,6 +27,8 @@ print("I have " + count.to_string() + " pears")
 ```output
 I have 3 pears
 ```
+
+To join many parts in a loop, use [std.builder](/std/builder).
 
 ## Special characters
 
@@ -102,6 +104,27 @@ r
 > A position that is not in the text stops the program. Compare the position with `len` first.
 
 Pear counts Unicode characters, not bytes. Some symbols that you see as one character contain more than one Unicode character.
+
+## Unicode code points
+
+A code point is the number of a Unicode character. `0x` starts a hexadecimal number.
+
+```pear title="unicode.pr"
+let fruit = try String.from_codepoint(0x1F350)
+print(fruit)
+print(try fruit.codepoint_at(0))
+print("Hi".codepoints())
+print(try String.from_codepoints([72, 105]))
+```
+
+```output
+🍐
+127824
+[72, 105]
+Hi
+```
+
+`codepoint_at` gives `DataError` for an incorrect position. To read all the numbers, call `codepoints()` once.
 
 ## Change text
 

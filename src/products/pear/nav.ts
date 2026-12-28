@@ -27,11 +27,17 @@ export const sections: Section[] = [
 		pages: ['command-line-programs', 'network-services', 'desktop-programs', 'native-adapters', 'webassembly', 'editor', 'agents'],
 	},
 	{
+		title: 'User interfaces',
+		summary: 'Build a window with views and widgets.',
+		pages: ['ui', 'ui/rendering', 'ui/state', 'ui/layout', 'ui/lists', 'ui/performance', 'ui/testing'],
+	},
+	{
 		title: 'Standard library',
 		summary: 'Find each function and its errors.',
 		pages: [
-			'std', 'std/values', 'std/datetime', 'std/cli', 'std/concurrency', 'std/crypto', 'std/data', 'std/desktop', 'std/files', 'std/maths',
-			'std/native', 'std/net', 'std/process', 'std/regex', 'std/temporal', 'std/terminal', 'std/testing',
+			'std', 'std/values', 'std/datetime', 'std/builder', 'std/cli', 'std/concurrency', 'std/crypto', 'std/data', 'std/desktop', 'std/env',
+			'std/files', 'std/json', 'std/maths', 'std/native', 'std/net', 'std/process', 'std/regex', 'std/secret', 'std/stream', 'std/temporal',
+			'std/terminal', 'std/testing', 'std/ui',
 		],
 	},
 	{

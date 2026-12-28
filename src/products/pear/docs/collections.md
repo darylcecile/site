@@ -57,28 +57,32 @@ print(fruits)
 [plum, apple, pear]
 ```
 
-### The length of a list does not change
+### Add and remove items
 
-You can replace an item in a list. You cannot add an item or remove an item. If you must collect items, put them in a map with a number for each key. Then `data.values` gives you a list.
+Use `data.append` to add an item at the end. Use `data.remove` to remove an item at a position. Both functions change the list, so write `mut`.
 
 ```pear title="collect.pr"
 import std.data as data
 
-var heavy: Map[Nat, Nat] = {}
+var heavy: List[Nat] = []
 
 for grams in [120, 250, 180, 310] {
   if grams > 200 {
-    heavy[len(heavy)] = grams
+    data.append(mut heavy, grams)
   }
 }
 
-let result = data.values(heavy)
-print(result)
+print(heavy)
+data.remove(mut heavy, 0)
+print(heavy)
 ```
 
 ```output
 [250, 310]
+[310]
 ```
+
+The item at position 1 moves to position 0. For a list in a window, use [row keys](/ui/lists) to identify items after a change.
 
 ## Maps
 

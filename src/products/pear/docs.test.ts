@@ -46,6 +46,9 @@ describe('search', () => {
 		['sha256', '/std/crypto'],
 		['ownership', '/ownership'],
 		['refinement', '/refinements'],
+		['rendering model', '/ui/rendering'],
+		['frame timing', '/ui/performance'],
+		['std.ui', '/std/ui'],
 	])('%s finds %s first', (query, path) => {
 		expect(search(entries, query)[0]?.path).toBe(path);
 	});

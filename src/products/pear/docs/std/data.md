@@ -16,6 +16,8 @@ The page [Collections](/collections) shows how to use lists, maps, and sets.
 fn sort[T](items: List[T]) -> List[T]
 fn range(begin: Int, end: Int) -> List[Int]
 fn list[T]() -> List[T]
+fn append[T](mut items: List[T], value: T)
+fn remove[T](mut items: List[T], index: Nat)
 ```
 
 ```pear title="lists.pr"
@@ -33,6 +35,35 @@ print(data.range(1, 5))
 - `sort` gives a new list. Equal items keep their sequence.
 - `range` includes the first number, but not the last number.
 - `list` gives an empty list.
+- [`append` and `remove`](/collections#add-and-remove-items) change the list. An index outside the list stops `remove` and the program.
+
+## Packed numbers
+
+Use `packed_nats` for a sequence of 64-bit natural numbers. A slice keeps the numbers that it had when you made it.
+
+```pear title="snapshot.pr"
+import std.data as data
+
+var weights = data.packed_nats()
+data.push_nat(mut weights, 180)
+let before = try weights.slice(0, weights.size())
+try data.set_nat(mut weights, 0, 220)
+print(try before.get(0))
+print(try weights.get(0))
+```
+
+```output
+180
+220
+```
+
+| Operation | `PackedNats` | `PackedInts` |
+| --- | --- | --- |
+| Make a sequence | `packed_nats()` | `packed_ints()` |
+| Add an item | `push_nat` | `push_int` |
+| Change an item | `set_nat` | `set_int` |
+
+Each sequence has one owner. The slice shares storage until a write copies the affected part. `get`, `set_nat`, `set_int`, and `slice(begin, length)` give `DataError` for positions outside the sequence.
 
 ## Maps
 
@@ -82,7 +113,7 @@ fn iterator[T](items: List[T]) -> Iterator[T]
 fn next[T](mut iterator: Iterator[T]) -> T fails EndOfIteration
 ```
 
-Use an iterator when `for` is not sufficient. An example is to read items at two different locations.
+An iterator keeps a copy of the list. Changes to the initial list do not change this copy.
 
 ```pear title="next.pr"
 import std.data as data
@@ -108,6 +139,7 @@ No more pears
 
 ```pear signature
 fn bytes(text: String) -> Bytes
+fn slice_bytes(bytes: Bytes, begin: Nat, length: Nat) -> Bytes fails DataError
 fn text(bytes: Bytes) -> String fails DataError
 ```
 
@@ -126,6 +158,20 @@ poire é
 ```
 
 The symbol `é` uses two bytes. `text` gives an error if the bytes are not correct UTF-8.
+
+```pear title="slice.pr"
+import std.data as data
+
+let label = "1: Bosc".bytes()
+let name = try data.slice_bytes(label, 3, 4)
+print(try data.text(name))
+```
+
+```output
+Bosc
+```
+
+`slice_bytes` counts bytes, not characters. The slice shares the original storage. A slice can end in the middle of a character.
 
 ## Error types
 

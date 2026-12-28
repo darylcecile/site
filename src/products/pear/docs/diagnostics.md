@@ -590,3 +590,66 @@ Unused import: maths.
 ```
 
 Remove the import.
+
+### P602
+
+**You joined text and a secret.** The result contains the label, not the private text. This is a warning.
+
+```pear title="p602.pr"
+import std.secret as secret
+
+let value = secret.create("sample")
+print("Value: " + value)
+```
+
+```output
+Value: [redacted]
+P602  p602.pr:4:19
+print("Value: " + value)
+                  ^^^^^
+This adds the secret's redacted label, not its value. Call .use() if you need the value.
+```
+
+Print the label separately. Do not use [`value.use()`](/std/secret) to remove the warning from a log.
+
+## User interfaces
+
+### P610
+
+**A view changes data during a build.** Move the change or effect into an [action](/ui/state). Do not start a task or use `provide` during a build. See [the incorrect counter](/ui/rendering#why-the-view-must-only-read-data).
+
+### P611
+
+**The view declaration is incorrect.** Declare the view outside other views. Remove the return type or the `take` parameter.
+
+### P612
+
+**Pear cannot reuse the view.** Remove `cached` or pass comparable inputs. Keep actions and global data out of [cached views](/ui/performance#reuse-a-view).
+
+### P613
+
+**Pear cannot save the state.** Give the variable a unique name and a fixed type, such as `var names: List[String] = []`. Do not store a task or an action in it.
+
+### P614
+
+**A child block or an action is in the incorrect location.** Use a [layout or a view with a `content: View` parameter](/ui/layout). Call an `Action` parameter only as the last step of an action.
+
+### P615
+
+**Control leaves a view incorrectly.** Use `match` instead of `try`. Do not return a value. Use `if` to omit widgets instead of a jump out of a layout block.
+
+### P616
+
+**A row loop is incorrect.** Use `at`, `mut`, and `by` only in a [view loop](/ui/lists). Give `LazyColumn` one `for` loop over a list.
+
+### P617
+
+**The root call is incorrect.** Give the window one view or widget call. For example, write `try ui.run("Order", view { Basket() })`.
+
+### P618
+
+**The program uses a view as a value or calls an internal function.** Call the view in a view block. Use the public [std.ui functions](/std/ui).
+
+### P619
+
+**An action uses an effect that the view does not declare.** Add the effect to the view. See [Use a file in an action](/ui/state#use-a-file-in-an-action).

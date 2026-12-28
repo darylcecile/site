@@ -23,16 +23,30 @@ Measure many times with the same input. Use the middle value.
 
 - Read `cli.args()` one time. Each call makes a new list.
 - Compile a [regular expression](/std/regex) before a loop, not in it.
-- Use `repeat` if you need only a number of times. `data.range` makes a list.
+- Use `for n in data.range(a, b)` to count without a list. `let numbers = data.range(a, b)` makes a list.
+- Use [a builder](/std/builder) to join many parts of a string.
+- Read a large file in parts with [std.stream](/std/stream).
 - Use `take` if the caller does not need the value again.
 - Do not use `with` to read one field. It copies the object.
 - Convert text to bytes one time.
+
+## Reduce the work in a window
+
+Measure `ui.draw` separately from the wait for input. See [Frame timing and performance](/ui/performance) for a complete loop.
+
+| Work | Tool |
+| --- | --- |
+| Build only the rows near the visible area | `LazyColumn` |
+| Reuse widgets when the inputs stay equal | `cached view` |
+| Compare versions instead of large values | `ui.signal` |
 
 ## Use tasks for work that waits
 
 A [task](/tasks) helps when two operations can occur at the same time. If you start one task and wait for it immediately, the program is not faster.
 
 A task also uses time to start. Do not make a task for each item in a long list.
+
+For groups of byte sequences, compare a loop with a [worker pool](/std/concurrency#worker-pools).
 
 ## Make the check faster
 
